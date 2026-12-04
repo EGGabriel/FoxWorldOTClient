@@ -64,7 +64,7 @@ local function defaultSettings()
         ordered = {},
         visibleHud = {},
         visibleBar = {},
-        showInHud = true,
+        showInHud = false,
         showInBar = true
     }
 end
@@ -82,7 +82,7 @@ local function normalizeSettings(settings)
         settings.visibleBar = {}
     end
     if type(settings.showInHud) ~= 'boolean' then
-        settings.showInHud = true
+        settings.showInHud = false
     end
     if type(settings.showInBar) ~= 'boolean' then
         settings.showInBar = true
@@ -155,7 +155,8 @@ end
 
 local function getConditionDefaultVisibility(condition, panel)
     if panel == 'hud' then
-        return condition.visibleHud ~= false
+        -- FoxWorld: nenhuma condition no HUD por padrao (o jogador liga uma a uma)
+        return false
     end
     return condition.visibleBar ~= false
 end
