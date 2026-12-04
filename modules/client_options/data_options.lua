@@ -285,7 +285,7 @@ return {
         end
     },
     walkTurnDelay                     = {
-        value = 100,
+        value = 0, -- foxworld: sem delay por padrão (era 100)
         action = function(value, options, controller, panels, extraWidgets)
             panels.generalPanel:recursiveGetChildById('walkTurnDelay'):setText(string.format(
                 'Walk delay after turn: %sms',
@@ -293,7 +293,7 @@ return {
         end
     },
     walkTeleportDelay                 = {
-        value = 50,
+        value = 0, -- foxworld: sem delay por padrão (era 50)
         action = function(value, options, controller, panels, extraWidgets)
             panels.generalPanel:recursiveGetChildById('walkTeleportDelay'):setText(string.format(
                 'Walk delay after teleport: %sms',
@@ -301,7 +301,7 @@ return {
         end
     },
     walkStairsDelay                   = {
-        value = 50,
+        value = 0, -- foxworld: sem delay por padrão (era 50)
         action = function(value, options, controller, panels, extraWidgets)
             panels.generalPanel:recursiveGetChildById('walkStairsDelay'):setText(string.format(
                 'Walk delay after floor change: %sms',
@@ -309,7 +309,7 @@ return {
         end
     },
     hotkeyDelay                       = {
-        value = 70,
+        value = 0, -- foxworld: sem delay por padrão (era 70)
         action = function(value, options, controller, panels, extraWidgets)
             panels.generalPanel:recursiveGetChildById('hotkeyDelay'):setText(string.format('Hotkey delay: %sms', value))
         end

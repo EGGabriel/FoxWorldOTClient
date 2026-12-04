@@ -155,7 +155,7 @@ UIWidget
         id: hotkeyDelay
         !text: tr('Hotkey delay: 30ms')
         anchors.fill: parent
-        &minimumScrollValue: 30
+        &minimumScrollValue: 0
         &maximumScrollValue: 250
         &scrollSize: 21
         @onSetup: |
@@ -173,7 +173,7 @@ UIWidget
         id: walkTurnDelay
         !text: tr('Walk delay after turn: 50ms')
         anchors.fill: parent
-        &minimumScrollValue: 10
+        &minimumScrollValue: 0
         &maximumScrollValue: 500
         &scrollSize: 21
         @onSetup: |
@@ -191,7 +191,7 @@ UIWidget
         id: walkTeleportDelay
         !text: tr('Walk delay after teleport: 200ms')
         anchors.fill: parent
-        &minimumScrollValue: 50
+        &minimumScrollValue: 0
         &maximumScrollValue: 500
         &scrollSize: 21
         @onSetup: |
@@ -209,7 +209,7 @@ UIWidget
         id: walkStairsDelay
         !text: tr('Walk delay after floor change: 200ms')
         anchors.fill: parent
-        &minimumScrollValue: 50
+        &minimumScrollValue: 0
         &maximumScrollValue: 500
         &scrollSize: 21
         @onSetup: |

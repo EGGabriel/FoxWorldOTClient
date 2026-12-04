@@ -293,6 +293,14 @@ local function setup()
 
     setupComboBox()
 
+    -- foxworld: zera uma vez os delays de andar/hotkey de configs já salvas (o padrão novo é 0)
+    if not g_settings.getBoolean('foxDelaysZeroed', false) then
+        for _, k in ipairs({ 'hotkeyDelay', 'walkTurnDelay', 'walkTeleportDelay', 'walkStairsDelay' }) do
+            g_settings.set(k, 0)
+        end
+        g_settings.set('foxDelaysZeroed', true)
+    end
+
     -- load options
     for k, obj in pairs(options) do
         -- an option may either be a bare value or a table with an 'action'
