@@ -361,7 +361,7 @@ return {
         end
     },
     showAnimatedCursor = {
-        value = true,
+        value = false,
         action = function(value, options, controller, panels, extraWidgets)
             if value then
                 -- Disable native cursor when animated cursor is enabled
