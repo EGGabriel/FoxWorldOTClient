@@ -14,7 +14,8 @@ SpellListLabel < Label
     color: #ffffff
 
 SpellInfoLabel < Label
-  width: 70
+  width: 85
+  color: #aaaaaa
   font: verdana-11px-monochrome
   text-align: right
   margin-left: 10
@@ -22,7 +23,8 @@ SpellInfoLabel < Label
 
 SpellInfoValueLabel < Label
   text-align: left
-  width: 190
+  width: 200
+  color: #f0f0f0
   margin-left: 10
   margin-top: 5
 
@@ -32,14 +34,14 @@ FilterButton < Button
   anchors.top: spellList.bottom
   @onClick: toggleFilter(self)
   margin: 5 0 0 6
-  color: #630000
+  color: #9a9a9a
   $on:
-    color: green
+    color: #6fdc6f
 
 MainWindow
   id: spelllistWindow
   !text: tr('Spell List')
-  size: 550 400
+  size: 580 400
   @onEscape: toggle()
 
   TextList
@@ -50,7 +52,7 @@ MainWindow
     anchors.bottom: next.top
     margin-bottom: 10
     padding: 1
-    width: 210
+    width: 225
     focusable: false
 
   Button
