@@ -1103,14 +1103,14 @@ if(ENABLE_DISCORD_RPC AND NOT ANDROID)
 endif()
 
 # *****************************************************************************
-# Enable otclient console only for debug build
+# Enable otclient console only for debug build (foxworld: o preset windows-release usa RelWithDebInfo)
 # *****************************************************************************
 if(WIN32)
   set_target_properties(${PROJECT_NAME}
           PROPERTIES
           LINK_FLAGS_DEBUG "/SUBSYSTEM:CONSOLE"
           LINK_FLAGS_RELEASE "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
-          LINK_FLAGS_RELWITHDEBINFO "/SUBSYSTEM:CONSOLE"
+          LINK_FLAGS_RELWITHDEBINFO "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
           LINK_FLAGS_MINSIZEREL "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
   )
 endif(WIN32)
