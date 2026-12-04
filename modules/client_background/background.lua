@@ -16,11 +16,8 @@ function init()
                                    g_app.getBuildDate() .. '\n' .. g_app.getBuildCompiler() .. ' - ' ..
                                    g_app.getBuildArch())
 
-    if not g_game.isOnline() then
-        addEvent(function()
-            g_effects.fadeIn(clientVersionLabel, 1500)
-        end)
-    end
+    -- FoxTibiaClient: sem o rótulo de versão/build no canto do fundo do login
+    hideVersionLabel()
 
     connect(g_game, {
         onGameStart = hide

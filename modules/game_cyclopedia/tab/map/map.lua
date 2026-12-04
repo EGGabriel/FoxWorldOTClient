@@ -125,6 +125,11 @@ function Cyclopedia.loadMap()
         loaded = g_minimap.loadOtmm(minimapFile)
     end
 
+    -- foxworld: mapa full por cima (ver game_minimap/minimap.lua)
+    if g_resources.fileExists("/minimap_full.otmm") and g_minimap.loadOtmm("/minimap_full.otmm") then
+        loaded = true
+    end
+
     if not loaded then
         print("Minimap couldn't be loaded, file missing?")
     end

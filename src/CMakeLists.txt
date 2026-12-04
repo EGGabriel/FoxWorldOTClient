@@ -1112,6 +1112,8 @@ if(WIN32)
           LINK_FLAGS_RELEASE "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
           LINK_FLAGS_RELWITHDEBINFO "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
           LINK_FLAGS_MINSIZEREL "/SUBSYSTEM:windows /ENTRY:mainCRTStartup"
+          # foxworld: o cliente se chama FoxTibiaClient (o updater e o instalador usam esse nome)
+          OUTPUT_NAME "FoxTibiaClient"
   )
 endif(WIN32)
 

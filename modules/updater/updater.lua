@@ -44,8 +44,12 @@ local function downloadFiles(url, files, index, retries, doneCallback)
   updaterWindow.mainProgress:setPercent(math.floor(100 * index / #files))
 
   -- Join the download base URL and the manifest path without altering the API endpoint.
+  -- The HTTP client sends the path as-is: percent-encode it (e.g. "Verdana 11px.png"), or Apache answers 400.
   local baseUrl = url:gsub("/+$", "")
-  httpOperationId = HTTP.download(baseUrl .. "/" .. file:gsub("^/+", ""), file,
+  local urlPath = file:gsub("^/+", ""):gsub("[^%w/%._~%-]", function(c)
+    return string.format("%%%02X", string.byte(c))
+  end)
+  httpOperationId = HTTP.download(baseUrl .. "/" .. urlPath, file,
     function(file, checksum, err)
       if not err and checksum ~= file_checksum then
         err = "Invalid checksum of: " .. file .. ".\nShould be " .. file_checksum .. ", is: " .. checksum

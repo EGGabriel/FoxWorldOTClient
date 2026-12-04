@@ -130,6 +130,12 @@ function mapController:onGameStart()
         loadFnc(minimapFile)
     end
 
+    -- foxworld: "mapa full" (data/minimap_full.otmm, gerado do .otbm por tools/foxworld/gen_minimap_otmm.py).
+    -- Vai por cima do minimapa salvo do jogador para acompanhar as mudanças do mapa a cada atualização.
+    if otmm and g_resources.fileExists('/minimap_full.otmm') then
+        g_minimap.loadOtmm('/minimap_full.otmm')
+    end
+
     self.ui.minimapBorder.minimap:load()
 end
 
