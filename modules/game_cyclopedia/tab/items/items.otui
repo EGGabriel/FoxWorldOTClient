@@ -206,7 +206,7 @@ UIWidget
     focusable: true
     height: 17
     margin-left: 5
-    !placeholder: tr('Type to search...')
+    placeholder: Type to search...
     box-text-padding: 20
     @onTextChange: modules.game_cyclopedia.Cyclopedia.ItemSearch(self:getText())
   UIWidget

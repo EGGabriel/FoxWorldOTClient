@@ -618,6 +618,7 @@ SubPanel < UIWidget
   text-offset: 0 3
   text-align: top
 ItemCategory < UIWidget
+  height: 13
   color: #C0C0C0
   text-align: left
   @onCheckChange: modules.game_cyclopedia.Cyclopedia.onCategoryChange(self)
