@@ -370,8 +370,8 @@ function BattleListManager:createWindowForInstance(instance)
     -- Set initial scrollbar position for new instances (filters visible by default)
     local scrollbar = newWindow:getChildById('miniwindowScrollBar')
     if scrollbar then
-        -- Header (16px) + filterPanel height (46px) + spacing panel (18px) + separator (2px)
-        scrollbar:setMarginTop(82) -- 16 + 46 + 18 + 2 = 82
+        -- Header (16px) + filterPanel height (41px) + spacing panel (3px) + separator (2px)
+        scrollbar:setMarginTop(62) -- 16 + 41 + 3 + 2 = 62
     end
     
     if g_game.isOnline() then
@@ -865,7 +865,7 @@ function BattleListInstance:hideFilterPanel()
     self.filterPanel:setVisible(false)
     local contentsPanel = self.window:recursiveGetChildById('contentsPanel')
     -- Reduce margin by the full filter panel space: 46px (filter) + 18px (spacing) + 2px (separator) + 6px (margin) = 72px
-    if contentsPanel then contentsPanel:setMarginTop(-23) end
+    if contentsPanel then contentsPanel:setMarginTop(-3) end
     
     -- Adjust scrollbar to start at header bottom when filter is hidden
     local scrollbar = self.window:getChildById('miniwindowScrollBar')
@@ -897,7 +897,7 @@ function BattleListInstance:showFilterPanel()
     end
     -- Ensure originalHeight is set, fallback to a default height
     if not self.filterPanel.originalHeight then
-        self.filterPanel.originalHeight = 40  -- Default filter panel height
+        self.filterPanel.originalHeight = 41  -- Default filter panel height
     end
     self.filterPanel:setHeight(self.filterPanel.originalHeight)
     self:setHidingFilters(false)
@@ -911,7 +911,7 @@ function BattleListInstance:showFilterPanel()
     local scrollbar = self.window:getChildById('miniwindowScrollBar')
     if scrollbar then
         -- Header (16px) + filterPanel height + spacing panel (18px) + separator (2px)
-        local totalMargin = 16 + self.filterPanel.originalHeight + 18 + 2
+        local totalMargin = 16 + self.filterPanel.originalHeight + 3 + 2
         scrollbar:setMarginTop(totalMargin)
     end
     

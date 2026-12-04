@@ -179,15 +179,16 @@ MiniWindow
   Panel
     id: filterPanel
     margin-top: 20
+    margin-left: 6
     anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    height: 46
-    width: 130
+    anchors.left: parent.left
+    height: 41
+    width: 167
     layout:
       type: grid
       flow: true
-      cell-spacing: 2
-      num-columns: 6
+      cell-spacing: 1
+      num-columns: 8
       cell-size: 20 20
       fit-children: false
 
@@ -252,7 +253,7 @@ MiniWindow
       @onClick: modules.game_battle.onFilterButtonClick(self)
 
   Panel
-    height: 18
+    height: 3
     anchors.top: filterPanel.bottom
     anchors.left: parent.left
     anchors.right: parent.right
@@ -271,14 +272,14 @@ MiniWindow
   MiniWindowContents
     id: contentsPanel
     anchors.top: prev.bottom
-    margin-top: 6
+    margin-top: 1
 
     Panel
       id: battlePanel
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.top: parent.top
-      margin-top: 5
+      margin-top: 3
       padding-right: 5
       layout:
         type: verticalBox

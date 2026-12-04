@@ -3,7 +3,7 @@ UICreatureButton = extends(UIWidget, 'UICreatureButton')
 
 local CreatureButtonColors = {
     onIdle = {
-        notHovered = '#888888',
+        notHovered = '#DFDFDF',
         hovered = '#FFFFFF'
     },
     onTargeted = {
