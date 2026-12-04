@@ -223,7 +223,7 @@ storeCategory < UIWidget
       text-auto-resize: true
       !text: tr('General Stats')
       color: #ffffff
-      font: cipsoftFont
+      font: verdana-11px-antialised
       $checked:
         text-offset: 12 10
       $!checked:

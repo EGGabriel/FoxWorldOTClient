@@ -489,8 +489,8 @@ controllerShop:setUI('game_store')
 function controllerShop:onInit()
     controllerShop.ui:hide()
 
-    for k, v in pairs({{'Most Popular Fist', 'MostPopularFist'}, {'Alphabetically', 'Alphabetically'},
-                       {'Newest Fist', 'NewestFist'}}) do
+    for k, v in pairs({{'Most Popular First', 'MostPopularFist'}, {'Alphabetically', 'Alphabetically'},
+                       {'Newest First', 'NewestFist'}}) do
         controllerShop.ui.panelItem.comboBoxContainer.MostPopularFirst:addOption(v[1], v[2])
     end
 
@@ -590,7 +590,7 @@ end
 function onParseStoreCreateProducts(storeProducts)
     local comboBox = controllerShop.ui.panelItem.comboBoxContainer.showAll
     comboBox:clearOptions()
-    comboBox:addOption("Disable", 0)
+    comboBox:addOption("Show All", 0)
 
     if #storeProducts.menuFilter > 0 then
         for k, t in pairs(storeProducts.menuFilter) do
@@ -626,7 +626,7 @@ function onParseStoreCreateProducts(storeProducts)
             local priceLabel = offerI:getChildById('lblPrice')
             priceLabel:setText(subOffer.price)
 
-            if subOffer.count and subOffer.count > 0 then
+            if subOffer.count and subOffer.count > 1 then
                 offerI:getChildById('count'):setText(subOffer.count .. "x")
             end
             fixServerNoSend0xF2()
