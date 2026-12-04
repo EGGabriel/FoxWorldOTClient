@@ -128,6 +128,69 @@ local function createButton_large(id, description, image, callback, special, fro
     return button
 end
 
+-- Ordem fixa dos botoes do painel (FoxWorld): cada id tem sempre a mesma posicao, nao importa quando o
+-- modulo cria o botao (varios so aparecem depois que o servidor manda dados). Ids fora da lista vao depois,
+-- pelo index que o modulo passou e, empatando, pelo id. A ordem salva pelo jogador (Control Buttons) manda.
+local DEFAULT_BUTTON_ORDER = {
+    'controButtons',
+    'skillsButton', 'battleButton', 'vipListButton', 'spelllistButton', 'hotkeysWindowButton',
+    'questLogButton', 'QuestLogTracker',
+    'CyclopediaButton', 'trackerButton', 'bosstiary', 'bosstiarytrackerButton', 'bossSlot',
+    'preyButton', 'preyTrackerButton', 'taskHuntButton', 'taskboardTrackerButton',
+    'analyzerButton', 'imbuementTrackerButton', 'unjustifiedPointsButton',
+    'wheelButton', 'ForgeButton', 'ProficiencyButton', 'rewardWall', 'compendiumButton', 'highscore',
+}
+local defaultButtonRank = {}
+for i, id in ipairs(DEFAULT_BUTTON_ORDER) do
+    defaultButtonRank[id] = i
+end
+
+local function compareDefaultOrder(a, b)
+    local ra = defaultButtonRank[a:getId()] or (1000 + (a.index or 1000))
+    local rb = defaultButtonRank[b:getId()] or (1000 + (b.index or 1000))
+    if ra ~= rb then
+        return ra < rb
+    end
+    return tostring(a:getId()) < tostring(b:getId())
+end
+
+-- Ordena os botoes de um painel: primeiro a ordem salva pelo jogador, depois a ordem fixa.
+local function sortPanelButtons(panel, userOrder)
+    if not panel then
+        return
+    end
+    local userRank = {}
+    for i, id in ipairs(userOrder or {}) do
+        userRank[id] = i
+    end
+    local children = panel:getChildren()
+    table.sort(children, function(a, b)
+        local ua, ub = userRank[a:getId()], userRank[b:getId()]
+        if ua and ub then
+            return ua < ub
+        elseif ua or ub then
+            return ua ~= nil
+        end
+        return compareDefaultOrder(a, b)
+    end)
+    panel:reorderChildren(children)
+end
+
+local sortButtonsEvent = nil
+local function scheduleSortButtons()
+    if sortButtonsEvent then
+        return
+    end
+    sortButtonsEvent = addEvent(function()
+        sortButtonsEvent = nil
+        if not optionsController.ui or optionsController.ui:isDestroyed() then
+            return
+        end
+        sortPanelButtons(optionsController.ui.onPanel.options, buttonOrder)
+        sortPanelButtons(optionsController.ui.onPanel.specials, nil)
+    end)
+end
+
 local function createButton(id, description, image, callback, special, front, index)
     local panel
     if special then
@@ -163,6 +226,7 @@ local function createButton(id, description, image, callback, special, front, in
         button.index = index or 1000
     end
 
+    scheduleSortButtons()
     refreshOptionsSizes()
     return button
 end
@@ -205,12 +269,7 @@ function optionsController:onGameStart()
     refreshOptionsSizes()
     modules.game_interface.setupOptionsMainButton()
     modules.client_options.setupOptionsMainButton()
-    local getOptionsPanel = optionsController.ui.onPanel.options
-    local children = getOptionsPanel:getChildren()
-    table.sort(children, function(a, b)
-        return (a.index or 1000) < (b.index or 1000)
-    end)
-    getOptionsPanel:reorderChildren(children)
+    sortPanelButtons(optionsController.ui.onPanel.options, buttonOrder)
     optionsController:scheduleEvent(function()
         if optionPanel then
             local config = loadButtonConfig()
@@ -531,21 +590,7 @@ function reorderButtons()
     if not g_game.isOnline() then
         return
     end
-    local optionsPanel = optionsController.ui.onPanel.options
-    local children = {}
-    for _, id in ipairs(buttonOrder) do
-        local button = optionsPanel:getChildById(id)
-        if button then
-            table.insert(children, button)
-        end
-    end
-    for _, button in ipairs(optionsPanel:getChildren()) do
-        local id = button:getId()
-        if not table.find(buttonOrder, id) then
-            table.insert(children, button)
-        end
-    end
-    optionsPanel:reorderChildren(children)
+    sortPanelButtons(optionsController.ui.onPanel.options, buttonOrder)
 end
 
 function reset()
@@ -554,6 +599,7 @@ function reset()
     buttonOrder = {}
     local optionsPanel = optionsController.ui.onPanel.options
     if optionsPanel then
+        sortPanelButtons(optionsPanel, nil)
         for _, button in ipairs(optionsPanel:getChildren()) do
             local id = button:getId()
             if id then
