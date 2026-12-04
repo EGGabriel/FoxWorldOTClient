@@ -537,8 +537,15 @@ local function applyToBoostedSlot(raceId, outfitWidget, imageWidget, fileName, t
     outfitWidget:setTooltip(tr(tooltipText, raceData.name or "Unknown"))
 end
 
-function setBoostedCreatureAndBoss(data)
+function setBoostedCreatureAndBoss(data, attempt)
     if not modules.game_things.isLoaded() then
+        -- a resposta do webservice pode chegar antes dos sprites carregarem: tenta de novo por ~10s
+        attempt = (attempt or 0) + 1
+        if attempt <= 20 then
+            scheduleEvent(function()
+                setBoostedCreatureAndBoss(data, attempt)
+            end, 500)
+        end
         return
     end
 

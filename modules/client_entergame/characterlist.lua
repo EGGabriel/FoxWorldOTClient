@@ -284,12 +284,8 @@ local function getCharacterWorldLabel(characterInfo)
         return worldName
     end
 
-    local pvpTypeText = getPvpTypeText(characterInfo.pvptype)
-    if not pvpTypeText or pvpTypeText == '' then
-        return worldName
-    end
-
-    return string.format('%s\n(%s)', worldName, pvpTypeText)
+    -- FoxWorld: so o nome do mundo, sem o tipo de PvP embaixo
+    return worldName
 end
 
 local function compareCharacters(a, b, sortColumn, sortAscending, pinnedLookup)
