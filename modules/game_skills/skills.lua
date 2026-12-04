@@ -107,7 +107,7 @@ function skillController:onInit()
     skillsWindow = g_ui.loadUI('skills')
     skillsWindow:setContentMinimumHeight(80)
 
-    Keybind.new("Windows", "Show/hide skills windows", "Alt+S", "")
+    Keybind.new("Windows", "Show/hide skills windows", "Ctrl+S", "")
     Keybind.bind("Windows", "Show/hide skills windows", {
       {
         type = KEY_DOWN,
