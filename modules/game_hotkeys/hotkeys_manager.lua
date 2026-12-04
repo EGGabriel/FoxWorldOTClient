@@ -201,40 +201,7 @@ function hide()
     end
 end
 
--- Protocolo moderno (12+): como no cliente oficial, Ctrl+K abre Options > Controls > General Hotkeys
--- (as teclas ficam na action bar). O gerenciador antigo (F1-F12 com texto/item) fica para protocolos antigos.
-local function toggleOfficialHotkeysOptions()
-    local options = modules.client_options
-    if not options or not options.openOptionsCategory then
-        return false
-    end
-
-    local optionsWindow = options.controller and options.controller.ui
-    if optionsWindow and optionsWindow:isVisible() and options.getPanel then
-        local keybindsPanel = options.panels and options.panels.keybindsPanel
-        if keybindsPanel and keybindsPanel:isVisible() then
-            options.hide()
-            return true
-        end
-    end
-
-    if not options.openOptionsCategory('Controls', 'General Hotkeys') then
-        return false
-    end
-    if options.updateKeybinds then
-        options.updateKeybinds()
-    end
-    return true
-end
-
 function toggle()
-    if g_game.isOnline() and g_game.getFeature(GameEnterGameShowAppearance) and toggleOfficialHotkeysOptions() then
-        if hotkeysWindow:isVisible() then
-            hide()
-        end
-        return
-    end
-
     if not hotkeysWindow:isVisible() then
         show()
     else
@@ -739,7 +706,7 @@ function updateHotkeyLabel(hotkeyLabel)
         end
         hotkeyLabel:setText(text)
         if hotkeyLabel.autoSend then
-            hotkeyLabel:setColor(HotkeyColors.autoSend)
+            hotkeyLabel:setColor(HotkeyColors.textAutoSend)
         else
             hotkeyLabel:setColor(HotkeyColors.text)
         end

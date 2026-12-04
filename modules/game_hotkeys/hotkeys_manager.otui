@@ -1,34 +1,57 @@
 HotkeyListLabel < UILabel
   font: verdana-11px-monochrome
+  height: 16
   background-color: alpha
-  text-offset: 2 0
+  text-offset: 4 1
   focusable: true
   phantom: false
 
+  $alternate:
+    background-color: #ffffff0a
+
+  $hover:
+    background-color: #ffffff14
+
   $focus:
-    background-color: #ffffff22
+    background-color: #ffffff30
+
+HotkeySectionLabel < Label
+  font: verdana-11px-antialised
+  color: #c0c0c0
+  anchors.left: parent.left
+  anchors.right: parent.right
+  text-align: left
+
+HotkeyRadio < CheckBoxCircle
+  font: verdana-11px-antialised
+  color: #dfdfdf
+  height: 14
+  text-auto-resize: true
+  margin-top: 4
+
+  $disabled:
+    color: #dfdfdf66
 
 MainWindow
   id: hotkeysWindow
-  !text: tr('Hotkeys')
-  size: 340 470
+  !text: tr('Hotkey Options')
+  size: 380 548
 
   @onEnter: modules.game_hotkeys.ok()
   @onEscape: modules.game_hotkeys.cancel()
 
-  Label
+  HotkeySectionLabel
     id: currentHotkeysLabel
-    !text: tr('Current hotkeys') .. ':'
-    anchors.left: parent.left
-    anchors.right: parent.right
+    !text: tr('Available hotkeys') .. ':'
     anchors.top: parent.top
 
   VerticalScrollBar
     id: currentHotkeysScrollBar
-    height: 150
-    anchors.top: parent.top
+    height: 194
+    anchors.top: prev.bottom
     anchors.right: parent.right
-    step: 14
+    margin-top: 3
+    step: 16
     pixels-scroll: true
 
   TextList
@@ -38,16 +61,16 @@ MainWindow
     anchors.right: prev.left
     anchors.top: prev.top
     anchors.bottom: prev.bottom
+    background-color: #404040
     focusable: false
 
   Button
     id: resetButton
-    width: 96
+    width: 80
     !text: tr('Reset All')
     anchors.left: parent.left
     anchors.top: next.top
     @onClick: modules.game_hotkeys.reset()
-    margin-right: 10
 
   Button
     id: addHotkeyButton
@@ -65,17 +88,22 @@ MainWindow
     enabled: false
     anchors.right: parent.right
     anchors.top: currentHotkeys.bottom
-    margin-top: 8
+    margin-top: 6
     @onClick: modules.game_hotkeys.removeHotkey()
 
-  Label
-    id: hotKeyActionLabel
-    !text: tr('Hotkey Action') .. ':'
-    enable: false
+  HorizontalSeparator
+    id: actionSeparator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    margin-top: 10
+    margin-top: 8
+
+  HotkeySectionLabel
+    id: hotKeyActionLabel
+    !text: tr('Hotkey action') .. ':'
+    enable: false
+    anchors.top: prev.bottom
+    margin-top: 6
 
   ComboBox
     id: hotkeyActionCombo
@@ -83,17 +111,15 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    margin-top: 2
+    margin-top: 3
     mouse-scroll: false
 
-  Label
+  HotkeySectionLabel
     id: hotKeyTextLabel
     !text: tr('Edit hotkey text') .. ':'
     enable: false
-    anchors.left: parent.left
-    anchors.right: parent.right
     anchors.top: prev.bottom
-    margin-top: 10
+    margin-top: 8
 
   TextEdit
     id: hotkeyText
@@ -101,7 +127,7 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    margin-top: 2
+    margin-top: 3
     @onTextChange: modules.game_hotkeys.onHotkeyTextChange(self:getText())
 
   CheckBox
@@ -110,88 +136,86 @@ MainWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: prev.bottom
-    enabled:false
-    margin-top: 5
+    enabled: false
+    margin-top: 6
     @onCheckChange: modules.game_hotkeys.onSendAutomaticallyChange(self:isChecked())
+
+  HorizontalSeparator
+    id: objectSeparator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 8
+
+  HotkeySectionLabel
+    id: hotKeyObjectLabel
+    !text: tr('Edit hotkey object') .. ':'
+    anchors.top: prev.bottom
+    margin-top: 6
 
   Item
     id: itemPreview
     anchors.left: parent.left
     anchors.top: prev.bottom
-    margin-top: 10
+    margin-top: 5
     virtual: true
 
   Button
     id: selectObjectButton
     !text: tr('Select object')
-    width: 128
+    width: 110
     enabled: false
     anchors.left: prev.right
     anchors.top: prev.top
-    margin-left: 10
+    margin-left: 8
     @onClick: modules.game_hotkeys.startChooseItem()
 
   Button
     id: clearObjectButton
     !text: tr('Clear object')
-    width: 128
     enabled: false
     anchors.left: prev.left
     anchors.right: prev.right
     anchors.top: prev.bottom
-    margin-top: 2
+    margin-top: 3
     @onClick: modules.game_hotkeys.clearObject()
 
-  ButtonBox
+  HotkeyRadio
     id: useOnSelf
     !text: tr('Use on yourself')
-    width: 128
     enabled: false
     anchors.left: selectObjectButton.right
-    anchors.right: parent.right
     anchors.top: selectObjectButton.top
-    checked: false
-    margin-left: 10
+    margin-left: 14
+    margin-top: 0
 
-  ButtonBox
+  HotkeyRadio
     id: useOnTarget
     !text: tr('Use on target')
-    width: 128
     enabled: false
     anchors.left: prev.left
-    anchors.right: parent.right
     anchors.top: prev.bottom
-    checked: false
-    margin-top: 2
 
-  ButtonBox
+  HotkeyRadio
     id: useWith
-    !text: tr('With crosshair')
-    width: 128
+    !text: tr('With crosshairs')
     enabled: false
     anchors.left: prev.left
-    anchors.right: parent.right
     anchors.top: prev.bottom
-    checked: false
-    margin-top: 2
 
-  ButtonBox
+  HotkeyRadio
     id: useAtCursor
-    !text: tr('Use at cursor position')
-    width: 128
+    !text: tr('At cursor position')
     enabled: false
     anchors.left: prev.left
-    anchors.right: parent.right
     anchors.top: prev.bottom
-    checked: false
-    margin-top: 2
 
   HorizontalSeparator
     id: separator
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: next.top
-    margin-bottom: 10
+    margin-bottom: 8
 
   Button
     id: okButton
@@ -200,7 +224,7 @@ MainWindow
     anchors.right: next.left
     anchors.bottom: parent.bottom
     @onClick: modules.game_hotkeys.ok()
-    margin-right: 10
+    margin-right: 5
 
   Button
     id: cancelButton
