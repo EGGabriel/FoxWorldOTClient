@@ -860,7 +860,7 @@ return {
         end
     },
     soundMaster = {
-        value = 25,
+        value = 1, -- foxworld: comeca mudo (1 = mudo; o botao de som restaura 25%)
         -- Audio starts enabled, so a saved muted volume must count as a change on load.
         aux = false,
         lastVolume = 25,
