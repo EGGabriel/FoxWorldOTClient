@@ -298,6 +298,7 @@ function controllerNpcTrader:updateAmount(amount)
         end
         local scroll = self:findWidget("#amountScrollBar")
         if scroll then
+            scroll:setDefaultScroll() -- slider pequeno (13px), como no oficial
             scroll:setMaximum(maxAmount)
             scroll:setMinimum(minAmount)
             if scroll:getValue() ~= amount then
