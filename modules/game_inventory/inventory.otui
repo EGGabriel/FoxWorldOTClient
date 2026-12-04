@@ -243,7 +243,7 @@ PhantomMiniWindow
       anchors.bottom: parent.bottom
       font: cipsoftFont
       color: #ffffffff
-      size: 44 13
+      size: 44 16
       @onClick: |
         g_game.stop()
         g_game.getLocalPlayer():stopAutoWalk()
@@ -600,7 +600,7 @@ PhantomMiniWindow
       anchors.bottom: icons.bottom
       font: cipsoftFont
       color: #ffffffff
-      size: 44 13
+      size: 44 16
       @onClick: |
         g_game.stop()
         g_game.getLocalPlayer():stopAutoWalk()
