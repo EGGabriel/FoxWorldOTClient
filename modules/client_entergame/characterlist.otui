@@ -80,7 +80,7 @@ CharacterWidget < UIWidget
     size: 12 12
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 236
+    margin-left: 259
     margin-top: 2
     visible: false
     tooltip: Pin this character to have it always shown at the top of the list.
@@ -99,7 +99,7 @@ CharacterWidget < UIWidget
     size: 11 19
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 252
+    margin-left: 279
     margin-top: 2
     image-source: /images/game/entergame/dailyreward_collected
     image-clip: 0 0 11 19
@@ -113,7 +113,7 @@ CharacterWidget < UIWidget
     size: 11 19
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 267
+    margin-left: 294
     margin-top: 2
     image-source: /images/game/entergame/hidden
     image-clip: 0 0 11 19
@@ -127,7 +127,7 @@ CharacterWidget < UIWidget
     color: #bbbbbb
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 350
+    margin-left: 333
     font: verdana-11px-monochrome
     text-auto-resize: true
     background-color: alpha
@@ -145,7 +145,7 @@ CharacterWidget < UIWidget
     color: #bbbbbb
     anchors.top: parent.top
     anchors.left: parent.left
-    margin-left: 410
+    margin-left: 383
     font: verdana-11px-monochrome
     text-auto-resize: true
     background-color: alpha
@@ -170,8 +170,8 @@ CharacterWidget < UIWidget
     @onSetup: |
       if g_game.getFeature(GameEnterGameShowAppearance) then
         self:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-        self:setMarginLeft(502)
-        self:setWidth(225)
+        self:setMarginLeft(500)
+        self:setWidth(227)
         self:setHeight(26)
         self.baseText = '%s'
       else
@@ -193,7 +193,7 @@ MainWindow
     g_keyboard.bindKeyPress('Down', function() self:getChildById('characters'):focusNextChild(KeyboardFocusReason) end, self)
     if g_game.getFeature(GamePreviewState) then
       if g_game.getFeature(GameEnterGameShowAppearance) then
-        self:setSize({width = 745, height = 430})
+        self:setSize({width = 745, height = 520})
         self:setText(tr('Select Character'))
         self:setColor("#c0c0c0")
       else
@@ -252,18 +252,18 @@ MainWindow
 
     UIButton
       id: characterSort
-      size: 250 14
+      size: 275 14
       anchors.top: parent.top
       anchors.left: parent.left
       margin-top: 2
       !text: tr('Character')
-      text-offset: -30 0
+      text-offset: -44 0
       font: verdana-11px-monochrome
       color: #c0c0c0
       image-source: /images/game/entergame/sort-button
       image-clip: 0 0 7 4
       image-size: 7 4
-      image-offset: 242 5
+      image-offset: 267 5
       @onClick: onSortButtonClick(self, 1)
       $pressed:
         color: #9d9d9d
@@ -277,19 +277,19 @@ MainWindow
 
     UIButton
       id: statusSort
-      size: 100 14
+      size: 55 14
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-left: 250
+      margin-left: 275
       margin-top: 2
       !text: tr('Status')
-      text-offset: -20 0
+      text-offset: -4 0
       font: verdana-11px-monochrome
       color: #c0c0c0
       image-source: /images/game/entergame/sort-button
       image-clip: 0 0 7 4
       image-size: 7 4
-      image-offset: 92 5
+      image-offset: 47 5
       @onClick: onSortButtonClick(self, 2)
       $pressed:
         color: #9d9d9d
@@ -303,19 +303,19 @@ MainWindow
 
     UIButton
       id: levelSort
-      size: 60 14
+      size: 50 14
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-left: 350
+      margin-left: 330
       margin-top: 2
       !text: tr('Level')
-      text-offset: -8 0
+      text-offset: -4 0
       font: verdana-11px-monochrome
       color: #c0c0c0
       image-source: /images/game/entergame/sort-button
       image-clip: 0 0 7 4
       image-size: 7 4
-      image-offset: 52 5
+      image-offset: 42 5
       @onClick: onSortButtonClick(self, 3)
       $pressed:
         color: #9d9d9d
@@ -329,19 +329,19 @@ MainWindow
 
     UIButton
       id: vocationSort
-      size: 90 14
+      size: 115 14
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-left: 410
+      margin-left: 380
       margin-top: 2
       !text: tr('Vocation')
-      text-offset: -10 0
+      text-offset: -20 0
       font: verdana-11px-monochrome
       color: #c0c0c0
       image-source: /images/game/entergame/sort-button
       image-clip: 0 0 7 4
       image-size: 7 4
-      image-offset: 82 5
+      image-offset: 107 5
       @onClick: onSortButtonClick(self, 4)
       $pressed:
         color: #9d9d9d
@@ -355,10 +355,10 @@ MainWindow
 
     UIButton
       id: worldSort
-      size: 230 14
+      size: 235 14
       anchors.top: parent.top
       anchors.left: parent.left
-      margin-left: 500
+      margin-left: 495
       margin-top: 2
       !text: tr('World')
       text-offset: -85 0
@@ -367,7 +367,7 @@ MainWindow
       image-source: /images/game/entergame/sort-button
       image-clip: 0 0 7 4
       image-size: 7 4
-      image-offset: 212 5
+      image-offset: 217 5
       @onClick: onSortButtonClick(self, 5)
       $pressed:
         color: #9d9d9d
@@ -392,7 +392,7 @@ MainWindow
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
-    margin-left: 249
+    margin-left: 274
     @onSetup: |
       if not(g_game.getFeature(GameEnterGameShowAppearance)) then
         self:hide()
@@ -402,7 +402,7 @@ MainWindow
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
-    margin-left: 349
+    margin-left: 329
     @onSetup: |
       if not(g_game.getFeature(GameEnterGameShowAppearance)) then
         self:hide()
@@ -412,7 +412,7 @@ MainWindow
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
-    margin-left: 409
+    margin-left: 379
     @onSetup: |
       if not(g_game.getFeature(GameEnterGameShowAppearance)) then
         self:hide()
@@ -422,7 +422,7 @@ MainWindow
     anchors.left: parent.left
     anchors.top: parent.top
     anchors.bottom: prev.bottom
-    margin-left: 500
+    margin-left: 494
     @onSetup: |
       if not(g_game.getFeature(GameEnterGameShowAppearance)) then
         self:hide()
@@ -690,7 +690,7 @@ MainWindow
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       margin-left: 6      
-      !text: tr('Show Outfit')
+      !text: tr('Show Outfits')
       text-auto-resize: true
       color: #c0c0c0
       @onCheckChange: onShowOutfits(self, self:isChecked())

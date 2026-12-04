@@ -762,12 +762,18 @@ function EnterGame.loginSuccess(requestId, jsonSession, jsonWorlds, jsonCharacte
 
     local session = json.decode(jsonSession)
 
-    local premiumUntil = tonumber(session.premiumuntil)
+    local premiumUntil = tonumber(session.premiumuntil) or 0
+    -- como o cliente oficial: vale o `ispremium` do login web; os dias saem do `premiumuntil`
+    local isPremium = session.ispremium == true or premiumUntil > os.time()
+    local premDays = math.floor((premiumUntil - os.time()) / 86400)
+    if isPremium and premDays < 1 then
+        premDays = 1
+    end
 
     local account = {
         status = '',
-        premDays = math.floor((premiumUntil - os.time()) / 86400),
-        subStatus = premiumUntil > os.time() and SubscriptionStatus.Premium or SubscriptionStatus.Free
+        premDays = isPremium and premDays or 0,
+        subStatus = isPremium and SubscriptionStatus.Premium or SubscriptionStatus.Free
     }
 
     -- set session key
