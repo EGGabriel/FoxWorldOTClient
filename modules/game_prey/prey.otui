@@ -1,3 +1,21 @@
+LockedShopButton < UIButton
+  anchors.left: parent.left
+  anchors.right: parent.right
+  height: 67
+  image-clip: 0 0 204 67
+  image-color: #e6e6e6
+  border-width: 1
+  border-color: #10273a
+  @onClick: modules.game_mainpanel.toggleStore()
+  @onHoverChange: modules.game_prey.onHover(self)
+
+  $hover:
+    image-color: #ffffff
+    border-color: #4d7ca3
+
+  $pressed:
+    image-clip: 0 67 204 67
+
 LockedPreyPanel < Panel
   size: 195 312
 
@@ -6,51 +24,17 @@ LockedPreyPanel < Panel
     anchors.top: parent.top
     anchors.left: parent.left
 
-  UIButton
-    id: perm
+  LockedShopButton
+    id: shopPermButton
     anchors.top: prev.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 64
-    background-color: #1c4161
-    margin-top: 3
-    @onClick: modules.game_mainpanel.toggleStore()
+    margin-top: 6
+    image-source: /images/game/prey/prey_perm_test
 
-    UIWidget
-      id: shopPermButton
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.verticalCenter: parent.verticalCenter
-      image-source: /images/game/prey/prey_perm_test
-      size: 195 67
-      image-clip: 0 0 204 67
-      @onClick: modules.game_mainpanel.toggleStore()
-      @onHoverChange: modules.game_prey.onHover(self)
-
-      $pressed:
-        image-clip: 0 67 204 67
-
-  UIButton
-    id: temp
+  LockedShopButton
+    id: shopTempButton
     anchors.top: prev.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    height: 64
-    background-color: #1c4161
-    margin-top: 7
-    @onClick: modules.game_mainpanel.toggleStore()
-
-    UIWidget
-      id: shopTempButton
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.verticalCenter: parent.verticalCenter
-      image-source: /images/game/prey/prey_temp_test
-      size: 195 67
-      image-clip: 0 0 204 67
-      @onClick: modules.game_mainpanel.toggleStore()
-      @onHoverChange: modules.game_prey.onHover(self)
-
-      $pressed:
-        image-clip: 0 67 204 67
+    margin-top: 6
+    image-source: /images/game/prey/prey_temp_test
 
 Star < UIWidget
   size: 9 10
@@ -257,6 +241,7 @@ CreatureAndBonus < Panel
     image-source: /images/ui/panel_flat
     image-border: 1
     padding: 5
+    creature-center: true
 
   FlatPanel
     id: bonus
@@ -381,9 +366,8 @@ InactivePreyPanel < Panel
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 20
-    padding-left: 4
-    padding-top: 4
-    size: 195 195
+    padding: 4
+    size: 194 194
     layout:
       type: grid
       cell-size: 60 60
@@ -473,13 +457,13 @@ ChoosePrey < FlatPanel
 
 SelectPreyCreature < FlatPanel
   padding: 2
-  size: 70 92
+  size: 68 92
 
   UIButton
     id: pickSpecificPrey
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    size: 66 66
+    size: 64 64
     image-source: /images/game/prey/prey_select_blocked
     @onHoverChange: modules.game_prey.onHover(self)
 
@@ -493,11 +477,11 @@ SelectPreyCreature < FlatPanel
 
 RerollButton < FlatPanel
   padding: 2
-  size: 70 92
+  size: 68 92
 
   FlatPanel
     id: button
-    size: 66 66
+    size: 64 64
     padding: 2
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
@@ -572,8 +556,8 @@ GoldLabel < FlatPanel
 
 PreyCreatureBox < UICheckBox
   border-width: 1
-  border-color: #ffffff
-  padding: 3
+  border-color: #232323
+  padding: 2
   @onClick: modules.game_prey.onItemBoxChecked(self)
 
   UICreature
@@ -581,13 +565,16 @@ PreyCreatureBox < UICheckBox
     phantom: true
     anchors.fill: parent
     image-color: #ffffffff
-    margin-top: 3
+    creature-center: true
+
+  $hover !checked:
+    border-color: #7a7a7a
 
   $checked on:
     border-color: #ffffff
 
-  $!checked:
-    border-color: alpha
+  $!checked !hover:
+    border-color: #232323
 
   $!on:
     image-color: #ffffff88
@@ -686,6 +673,9 @@ MainWindow
     margin-bottom: 10
     margin-top: 10
     text-wrap: true
+    text-align: topLeft
+    text-offset: 8 6
+    color: #c0c0c0
 
   HorizontalSeparator
     id: bottomSep
