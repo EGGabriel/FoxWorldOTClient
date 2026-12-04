@@ -137,11 +137,18 @@ local function setImagenHttp(widget, url, isIcon)
             end
         end)
     else
-        if not g_resources.fileExists("/game_store/images/" .. url) then
-            widget:setImageSource("/game_store/images/dynamic-image-error")
-            widget:setImageFixedRatio(false)
+        -- imagens locais em game_store/images/<13|64>/ (as do oficial vem de static.tibia.com/images/store/)
+        local path = "/game_store/images/" .. url:gsub("^/+", "")
+        if not g_resources.fileExists(path) then
+            path = "/game_store/images/dynamic-image-error"
+        end
+        if isIcon then
+            widget:setIcon(path)
         else
-            widget:setImageSource("/game_store/images/" .. url)
+            widget:setImageSource(path)
+            if path:find("dynamic%-image%-error") then
+                widget:setImageFixedRatio(false)
+            end
         end
 
     end
