@@ -258,8 +258,7 @@ MainWindow
           margin-top: 3
           margin-right: 4
           image-source: /modules/game_proficiency/images/icon-info
-          !tooltip: tr('Weapon proficiency grows as you deal damage with this weapon.
-Each mastery level unlocks a column of perks: choose one perk per column.')
+          !tooltip: tr('Weapon proficiency grows as you deal damage with this weapon. Each mastery level unlocks a column of perks: choose one perk per column.')
 
         UIWidget
           id: iconMasteryLevel
