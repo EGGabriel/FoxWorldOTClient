@@ -11,7 +11,18 @@ local refreshVirtualFloors
 -- Underground floors (8-15) always use Map View.
 local SEA_FLOOR = 7
 
+-- foxworld: as imagens de satélite (Surface View) vêm dos assets oficiais do 15.25 e mostram o mapa do
+-- Tibia real, não o do FoxWorld (nas coordenadas daqui aparece só oceano). Fica só o Map View, que usa
+-- o minimapa + o mapa full (minimap_full.otmm).
+local USE_SATELLITE = false
+local function hasSatellite(floor)
+    return USE_SATELLITE and g_satelliteMap.hasChunksForView(floor)
+end
+
 local function ensureViewFloorsLoaded()
+    if not USE_SATELLITE then
+        return
+    end
     local assetsDir = string.format("/data/things/%d", g_game.getClientVersion())
 
     -- Reset when switching game versions
@@ -58,7 +69,7 @@ local function updateViewMode()
     local separatorScroll = viewBase.SeparatorScroll
     local separatorLabel = viewBase.SeparatorLabel
 
-    local canUseSurface = isSurfaceFloor(virtualFloor) and g_satelliteMap.hasChunksForView(virtualFloor)
+    local canUseSurface = isSurfaceFloor(virtualFloor) and hasSatellite(virtualFloor)
 
     -- Underground: force Map View and lock the Surface option.
     -- selectWidget must come BEFORE setEnabled: UIRadioGroup calls setChecked(false)
@@ -139,12 +150,12 @@ function Cyclopedia.loadMap()
     local initialZoom = minimapWidget:getZoom()
     minimapWidget:load()
     minimapWidget:setZoom(initialZoom)
-    minimapWidget:setUseStaticMinimap(true)
+    minimapWidget:setUseStaticMinimap(USE_SATELLITE) -- foxworld: o minimapa estático também é o do Tibia real
 
     -- Load satellite chunks for the floors needed by the current view only.
     -- Additional floors are indexed on demand when the user navigates deeper.
     ensureViewFloorsLoaded()
-    local chunkCount = g_satelliteMap.hasChunksForView(virtualFloor) and 1 or 0
+    local chunkCount = hasSatellite(virtualFloor) and 1 or 0
 
     -- Views panel is always visible; satellite chunks determine whether Surface View is enabled.
     local viewBase = UI.InformationBase.InternalBase.DisplayBase.ViewBase1
@@ -163,7 +174,7 @@ function Cyclopedia.loadMap()
 
     viewRadioGroup.onSelectionChange = function(self, selected)
         local inSurface = selected == surfaceCheck and isSurfaceFloor(virtualFloor) and
-                              g_satelliteMap.hasChunksForView(virtualFloor)
+                              hasSatellite(virtualFloor)
         minimapWidget:setSatelliteMode(inSurface)
 
         -- Sync separator scroll enabled state (only for floors above z7)
