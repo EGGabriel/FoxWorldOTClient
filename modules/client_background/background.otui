@@ -1,6 +1,6 @@
 Panel
   id: background
-  image-source: /images/background_eagle
+  image-source: /images/background_eaglexfox
   image-smooth: true
   image-fixed-ratio: true
   anchors.top: parent.top
