@@ -15,6 +15,7 @@
     /* Typography */
     .fontText { font: verdana-11px-antialised; }
     .fontTitle { font: verdana-11px-rounded; }
+    .fontSmall { font: cipsoftFont; }
     
     /* Color Palette */
     .colorGrey { color: #cccccc; }
@@ -25,6 +26,7 @@
     
     /* Borders & Box Models */
     .iconBox { width: 40px; height: 40px; flex-shrink: 0; min-width: 40px; --virtual: true}
+    .listIconBox { width: 34px; height: 34px; flex-shrink: 0; min-width: 34px; --virtual: true}
     .borderGrey { border: 1 #444444; }
     .sunkenBorder { --border-width-top: 1; --border-color-top: #141414; --border-width-left: 1; --border-color-left: #141414; --border-width-bottom: 1; --border-color-bottom: #747474; --border-width-right: 1; --border-color-right: #747474; }
     .panelBase { width: 345px; display: block; margin-left: 15px; }
@@ -81,7 +83,7 @@
     .tradeListScroll { height: 220; margin: 2 0; background-color: #404040; overflow: scroll; }
     .tradeScrollBar { width: 15px; height: 215px; margin-right: 2px; background-color: #222222; }
     .itemListContainer { width: 175px; height: 215px; }
-    .tradeListItem { height: 48; padding: 4 4; border: 1 transparent; margin-left: 2px; margin-top: 2px; }
+    .tradeListItem { height: 35; padding: 0 1; border: 1 transparent; margin-left: 1px; margin-top: 0px; }
     .tradeListItem:nth-child(odd) { background-color: #383838; }
     .tradeListItem:hover { background-color: #505050; }
     .tradeListItem:focus { background-color: #585858; }
@@ -155,8 +157,8 @@
             </div>
             <UIItem class="tradeCurrencyIcon iconBox sunkenBorder" item-id="3031" item-count="100" always-show-count="false" />
             <div class="tradeTabs">
-                <button id="tabBuy" class="tradeTab fontTitle" text="Buy" onclick="self:setTradeMode(self.BUY)"></button>
-                <button id="tabSell" class="tradeTab fontTitle" style="display:block;margin-top: 5px;" text="Sell" onclick="self:setTradeMode(self.SELL)"></button>
+                <button id="tabBuy" class="tradeTab fontSmall" text="Buy" onclick="self:setTradeMode(self.BUY)"></button>
+                <button id="tabSell" class="tradeTab fontSmall" style="display:block;margin-top: 5px;" text="Sell" onclick="self:setTradeMode(self.SELL)"></button>
             </div>
         </div>
 
@@ -165,10 +167,10 @@
             <div *for="local item in self.tradeItems" *for-finished="self:onTradeListRendered()" class="tradeListItem flex fullWidth"
                 *trade-item="item"
                 *class-tradeListItemSelected="self.selectedItem == item">
-                <UIItem class="iconBox item" *item="item.ptr" />
+                <UIItem class="listIconBox item sunkenBorder" *item="item.ptr" />
                 <div class="itemInfoBlock">
                     <label id="nameLabel" class="tradeItemName fontText" *text="short_text(item.name, 18)"></label>
-                    <label id="infoLabel" class="tradeItemInfo fontText" *text="short_text('Price ' .. item.price .. ', ' .. item.weight .. ' oz', 22)"></label>
+                    <label id="infoLabel" class="tradeItemInfo fontText" *text="short_text('Price ' .. item.price .. ', ' .. item.weight .. ' oz', 18)"></label>
                 </div>
             </div>
         </div>
@@ -192,7 +194,7 @@
             <UIItem class="tradePreviewBox item borderGrey iconBox sunkenBorder" *item="self.selectedItem and self.selectedItem.ptr or nil" />
 
             <!-- Buy button (bottom right) -->
-            <button id="toggleButton" class="tradeBuyButton fontTitle" text="Buy" onclick="self:executeTrade()"></button>
+            <button id="toggleButton" class="tradeBuyButton fontSmall" text="Buy" onclick="self:executeTrade()"></button>
 
             <!-- Rows (left) -->
             <div class="tradeRows">
@@ -203,7 +205,7 @@
 
                 <div class="tradeRow">
                     <div class="tradeFooterLabel fontText colorGrey inlineBlock">Price:</div>
-                    <label class="tradeFooterValue fontText colorWhite inlineBlock">{{self.totalPrice}}</label>
+                    <label class="tradeFooterValue fontText colorWhite inlineBlock" *text="comma_value(self.totalPrice)"></label>
                 </div>
 
                 <div class="tradeRow">

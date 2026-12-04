@@ -65,7 +65,7 @@ end
 local function buildTalkingToEntry(npcName, timestamp)
     local prefix = timestamp and (timestamp .. " ") or ""
     return {
-        text = prefix .. "talking to " .. npcName,
+        text = prefix .. "Talking to " .. npcName,
         color = NPC_DIALOG_HEADER_COLOR
     }
 end
@@ -91,7 +91,8 @@ function controllerNpcTrader:onConsoleTextClicked(widget, text)
     local npcTab = modules.game_console.consoleTabBar:getTab("NPCs")
     if npcTab then
         modules.game_console.sendMessage(text, npcTab)
-        onNpcTalk(g_game.getCharacterName(), 0, MessageModes.NpcTo, text)
+        local player = g_game.getLocalPlayer()
+        onNpcTalk(g_game.getCharacterName(), player and player:getLevel() or 0, MessageModes.NpcTo, text)
     end
     if text == "bye" then
         controllerNpcTrader:onCloseNpcTrade()
@@ -206,12 +207,18 @@ function onNpcTalk(name, level, mode, text, channelId, creaturePos)
             if SpeakTypes[mode] and SpeakTypes[mode].color then
                 color = SpeakTypes[mode].color
             end
+            -- como no oficial: "15:23 Mad: texto" e "15:23 Jogador [198]: texto"
             local fullText = text
             if mode == MessageModes.NpcFrom or mode == MessageModes.NpcFromStartBlock then
-                fullText = name .. " says: " .. text
-            elseif mode == MessageModes.NpcTo then
                 fullText = name .. ": " .. text
+            elseif mode == MessageModes.NpcTo then
+                local speaker = name
+                if level and level > 0 then
+                    speaker = speaker .. " [" .. level .. "]"
+                end
+                fullText = speaker .. ": " .. text
             end
+            fullText = os.date('%H:%M') .. " " .. fullText
             local entry = {
                 text = fullText,
                 color = color,

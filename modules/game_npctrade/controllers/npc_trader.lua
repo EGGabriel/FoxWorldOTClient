@@ -59,7 +59,12 @@ function controllerNpcTrader:onOpenNpcTrade(items, currencyId, currencyName)
     if currencyIcon then
         local item = Item.create(controllerNpcTrader.currencyId)
         if item then
+            -- como no oficial: moeda desenhada como pilha (sprite de 100), sem o numero
+            if item:isStackable() then
+                item:setCount(100)
+            end
             currencyIcon:setItem(item)
+            currencyIcon:setShowCount(false)
         else
             currencyIcon:setItemId(controllerNpcTrader.currencyId)
         end
@@ -453,7 +458,7 @@ function controllerNpcTrader:refreshPlayerGoods(skipFilter)
     local money = self:getPlayerMoney()
     local display = self:findWidget("#playerMoneyDisplay")
     if display then
-        display:setText(tostring(money))
+        display:setText(comma_value(money))
     end
     if not skipFilter and self.tradeMode == controllerNpcTrader.SELL then
         self:filterTradeList(self.searchText or "")
