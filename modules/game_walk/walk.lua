@@ -185,10 +185,16 @@ local function turn(dir, repeated)
 
     cancelWalkEvent()
 
-    -- foxworld: virar correndo, como no cliente original. No meio de um passo a virada se perdia: o passo
-    -- seguinte (prewalk) e o passo ainda na fila do servidor voltavam a direção para a do andar.
-    -- Guarda a direção e vira assim que o passo atual termina (onWalkFinish); o Ctrl segura o próximo passo.
+    -- foxworld: virar correndo, como no cliente original: vira na hora, mesmo no meio do passo.
+    -- O cliente adiava a virada para o fim do passo (Creature::turn) e o próximo passo a apagava, então
+    -- a direção é aplicada aqui mesmo. O passo que ainda estiver na fila do servidor pode voltar a direção
+    -- lá, por isso a virada é reenviada quando o passo termina (onWalkFinish). O Ctrl segura o próximo passo.
     if player:isWalking() then
+        if player:getDirection() ~= dir then
+            g_game.turn(dir)
+            player:setDirection(dir)
+            lastTurn = g_clock.millis()
+        end
         pendingTurnDir = dir
         changeWalkDir(dir)
         return
@@ -241,11 +247,12 @@ local function onWalkFinish(player)
     if pendingTurnDir then
         local dir = pendingTurnDir
         pendingTurnDir = nil
-        nextWalkDir = nil
-        g_game.turn(dir)
-        lastTurn = g_clock.millis()
-        player:lockWalk(g_settings.getNumber("walkTurnDelay"))
-        return
+        if g_keyboard.isCtrlPressed() then -- ainda virando: confirma a direção no servidor e não anda
+            nextWalkDir = nil
+            g_game.turn(dir)
+            player:setDirection(dir)
+            return
+        end
     end
 
     if nextWalkDir then
