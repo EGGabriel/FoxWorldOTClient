@@ -61,7 +61,7 @@ PhantomMiniWindow
     UIWidget
       id: options
       anchors.left: store.left
-      anchors.right: store.right
+      width: 130
       anchors.top: store.bottom
       anchors.bottom: parent.bottom
       margin-top: 6
@@ -78,14 +78,14 @@ PhantomMiniWindow
     VerticalSeparator
       anchors.top: options.top
       anchors.bottom: options.bottom
-      anchors.left: store.right
-      margin-left: 5
+      anchors.left: options.right
+      margin-left: 4
       phantom: true
 
     UIWidget
       id: specials
-      anchors.left: resizer.left
       anchors.right: resizer.right
+      width: 20
       anchors.top: options.top
       anchors.bottom: parent.bottom
       margin-top: 0

@@ -18,8 +18,8 @@ local PANEL_CONSTANTS = {
     ICON_WIDTH = 18,
     ICON_HEIGHT = 18,
     MAX_ICONS_PER_ROW = {
-        OPTIONS = 5,
-        SPECIALS = 2,
+        OPTIONS = 6,
+        SPECIALS = 1,
         STORE = 1
     },
     MULTI_STORE_HEIGHT = 20,
@@ -139,6 +139,8 @@ local DEFAULT_BUTTON_ORDER = {
     'preyButton', 'preyTrackerButton', 'taskHuntButton', 'taskboardTrackerButton',
     'analyzerButton', 'imbuementTrackerButton', 'unjustifiedPointsButton',
     'wheelButton', 'ForgeButton', 'ProficiencyButton', 'rewardWall', 'compendiumButton', 'highscore',
+    -- coluna da direita (painel specials): engrenagem em cima, exit embaixo
+    'optionsMainButton', 'logoutButton',
 }
 local defaultButtonRank = {}
 for i, id in ipairs(DEFAULT_BUTTON_ORDER) do
