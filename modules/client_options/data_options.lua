@@ -315,7 +315,7 @@ return {
         end
     },
     crosshair                         = {
-        value = 'default',
+        value = 'disabled',
         action = function(value, options, controller, panels, extraWidgets)
             local crossPath = '/images/game/crosshair/'
             local newValue = value
@@ -324,7 +324,7 @@ return {
             end
 
             panels.gameMapPanel:setCrosshairTexture(newValue and crossPath .. newValue or nil)
-            panels.interface:recursiveGetChildById('crosshair'):setCurrentOptionByData(newValue, true)
+            panels.interface:recursiveGetChildById('crosshair'):setCurrentOptionByData(value, true)
         end
     },
     nativeCursor = {
