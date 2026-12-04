@@ -88,6 +88,10 @@ local function onCharacterList(protocol, characters, account, otui)
 
         g_settings.set('autologin', enterGame:getChildById('autoLoginBox'):isChecked())
         ServerList.save()
+
+        if MyAccounts and MyAccounts.remember then
+            MyAccounts.remember(G.account, G.password)
+        end
     else
         -- reset server list account/password
         ServerList.setServerAccount(G.host, '')
@@ -555,6 +559,10 @@ end
 
 function EnterGame.hide()
     enterGame:hide()
+end
+
+function EnterGame.getWindow()
+    return enterGame
 end
 
 function EnterGame.openWindow()

@@ -1,0 +1,47 @@
+MyAccountRow < UIWidget
+  height: 14
+  font: verdana-11px-monochrome
+  text-align: left
+  text-offset: 3 1
+  color: #aaaaaa
+  background-color: alpha
+  focusable: true
+
+  $focus:
+    background-color: #ffffff22
+    color: #ffffff
+
+StaticWindow
+  id: myAccountsWindow
+  !text: tr('My Accounts')
+  size: 140 229
+  visible: false
+
+  TextList
+    id: accountList
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: accountListScrollBar.left
+    anchors.bottom: removeButton.top
+    margin-bottom: 6
+    padding: 1
+    focusable: false
+    vertical-scrollbar: accountListScrollBar
+
+  VerticalScrollBar
+    id: accountListScrollBar
+    anchors.top: parent.top
+    anchors.bottom: removeButton.top
+    anchors.right: parent.right
+    margin-bottom: 6
+    step: 14
+    pixels-scroll: true
+
+  Button
+    id: removeButton
+    !text: tr('Remove')
+    !tooltip: tr('Remove the selected account from this list')
+    width: 64
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    @onClick: MyAccounts.removeSelected()

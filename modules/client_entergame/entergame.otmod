@@ -13,9 +13,12 @@ Module
     dofile 'entergame'
     dofile 'characterlist'
     dofile 'createAccount'
+    dofile 'myaccounts'
     EnterGame.init()
+    MyAccounts.init()
     CharacterList.init()
 
   @onUnload: |
+    MyAccounts.terminate()
     EnterGame.terminate()
     CharacterList.terminate()
