@@ -335,6 +335,7 @@ local function createProductImage(imageParent, data, itemSize)
         itemWidget:setId(data.ID)
         itemWidget:setItemId(data.ID)
         itemWidget:setVirtual(true)
+        itemWidget:setImageSource('') -- sem o quadrado de fundo do slot
         local size = itemSize or 32
         itemWidget:setSize({ width = size, height = size })
         itemWidget:centerIn('parent')
