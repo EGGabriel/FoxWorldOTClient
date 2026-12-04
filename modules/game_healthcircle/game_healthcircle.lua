@@ -29,8 +29,8 @@ manaShieldCircleOffsetY = 7
 
 optionPanel = nil
 
-isHealthCircle = not g_settings.getBoolean('healthcircle_hpcircle')
-isManaCircle = not g_settings.getBoolean('healthcircle_mpcircle')
+isHealthCircle = not g_settings.getBoolean('healthcircle_hpcircle', true)
+isManaCircle = not g_settings.getBoolean('healthcircle_mpcircle', true)
 isExpCircle = g_settings.getBoolean('healthcircle_expcircle')
 isSkillCircle = g_settings.getBoolean('healthcircle_skillcircle')
 skillTypes = g_settings.getNode('healthcircle_skilltypes')
