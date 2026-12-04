@@ -304,6 +304,9 @@ void MapView::drawForeground(const Rect& rect)
             continue;
 
         Point p = transformPositionTo2D(pos) - m_posInfo.drawOffset;
+        // Fala acima do nome, como no cliente oficial: o nome fica (deslocamento do outfit 8 + 2 + 12) px
+        // acima do topo do tile, em escala de mapa; sem isso, com zoom, a fala caia por baixo do nome.
+        p.y -= 26;
         p.x *= m_posInfo.horizontalStretchFactor;
         p.y *= m_posInfo.verticalStretchFactor;
         p += rect.topLeft();
