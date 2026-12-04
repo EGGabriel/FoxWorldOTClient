@@ -4,6 +4,7 @@ local walkEvent = nil
 local lastTurn = 0
 local nextWalkDir = nil
 local lastCancelWalkTime = 0
+local pendingTurnDir = nil -- foxworld: virada pedida no meio de um passo, enviada quando ele termina
 
 
 local keys = {
@@ -178,11 +179,20 @@ end
 --- Handles turning the player.
 local function turn(dir, repeated)
     local player = g_game.getLocalPlayer()
-    if player:isWalking() and player:getDirection() == dir then
+    if not player then
         return
     end
 
     cancelWalkEvent()
+
+    -- foxworld: virar correndo, como no cliente original. No meio de um passo a virada se perdia: o passo
+    -- seguinte (prewalk) e o passo ainda na fila do servidor voltavam a direção para a do andar.
+    -- Guarda a direção e vira assim que o passo atual termina (onWalkFinish); o Ctrl segura o próximo passo.
+    if player:isWalking() then
+        pendingTurnDir = dir
+        changeWalkDir(dir)
+        return
+    end
 
     local TURN_DELAY_REPEATED = 150
     local TURN_DELAY_DEFAULT = 50
@@ -228,6 +238,16 @@ end
 
 --- Handles the end of a walking event.
 local function onWalkFinish(player)
+    if pendingTurnDir then
+        local dir = pendingTurnDir
+        pendingTurnDir = nil
+        nextWalkDir = nil
+        g_game.turn(dir)
+        lastTurn = g_clock.millis()
+        player:lockWalk(g_settings.getNumber("walkTurnDelay"))
+        return
+    end
+
     if nextWalkDir then
         if not g_game.getFeature(GameAllowPreWalk) then
             walk(nextWalkDir)
@@ -280,6 +300,7 @@ end
 
 --- Cleans up resources when the game ends.
 function WalkController:onGameEnd()
+    pendingTurnDir = nil
     stopSmartWalk()
 end
 
