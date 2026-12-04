@@ -756,7 +756,7 @@ function addToOptionsModule()
     -- empty/unknown setting would silently select the first option ('hide')
     local storedDimension = g_settings.getString('statsbar_dimension')
     local storedPlacement = g_settings.getString('statsbar_placement')
-    chooseStatsBarDimension:setCurrentOptionByData(storedDimension ~= "" and storedDimension or 'compact', true)
+    chooseStatsBarDimension:setCurrentOptionByData(storedDimension ~= "" and storedDimension or 'hide', true)
     chooseStatsBarPlacement:setCurrentOptionByData(storedPlacement ~= "" and storedPlacement or 'top', true)
 
     -- Set values

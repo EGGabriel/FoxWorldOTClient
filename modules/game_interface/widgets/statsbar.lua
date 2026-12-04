@@ -68,7 +68,7 @@ local proficiencyLayouts = {
     }
 }
 
-local DEFAULT_DIMENSION = "compact"
+local DEFAULT_DIMENSION = "hide"
 local DEFAULT_PLACEMENT = "top"
 
 local isWarriorVocation = false
