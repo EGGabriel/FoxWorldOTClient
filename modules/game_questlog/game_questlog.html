@@ -2,12 +2,12 @@
 <html>
 <window id="main" placement="center" class="questLog-window" title="Quest Log" onescape="self:close()">
 
-  <div id="panelQuestLog" title="Quest Log" class="content-left minipanel" placement="top-left"
+  <div id="panelQuestLog" title="Quest Lines" class="content-left minipanel" placement="top-left"
     layout="type: verticalBox;spacing:5">
     <TextListQuestLog id="areaPanelQuestList" class="quest-list"></TextListQuestLog>
-    <select id="comboBoxFilter" onchange="self:onFilterQuestLog(event)">
-      <option>Alphabetically (A-Z)</option>
-      <option>Alphabetically (Z-A)</option>
+    <select id="comboBoxFilter" class="sort-box" onchange="self:onFilterQuestLog(event)">
+      <option>Sort by Name (A-Z)</option>
+      <option>Sort by Name (Z-A)</option>
       <option>Completed on Top</option>
       <option>Completed on Bottom</option>
     </select>
@@ -23,7 +23,7 @@
           </label>
         </td>
         <td class="col2">Quests completed:</td>
-        <td class="col3" id="lblCompleteNumber">0</td>
+        <td class="col3" id="lblCompleteNumber"></td>
       </tr>
       <tr>
         <td class="col1">
@@ -33,7 +33,7 @@
           </label>
         </td>
         <td class="col2">Quests hidden:</td>
-        <td class="col3" id="lblHiddenNumber">0</td>
+        <td class="col3" id="lblHiddenNumber"></td>
       </tr>
     </table>
   </div>

@@ -23,7 +23,12 @@
 }
 
 .search-box {
-  width: 270px;
+  height: 20px;
+  width: 100%;
+}
+
+.sort-box {
+  width: 200px;
 }
 
 .filter {
@@ -79,13 +84,13 @@
 }
 
 #trackerButton {
-  float: right;
+  float: left;
   margin-right: 2px;
   width: 85px;
 }
 
 #closeButton {
-  float: left;
+  float: right;
   width: 25px;
   --text-auto-resize: false;
 }
@@ -111,17 +116,18 @@
 }
 
 .filter-table td {
-  padding: 4px;
-  height: 22px;
+  padding: 1px 4px;
+  height: 18px;
 }
 
 .filter-table .col1 {
-  width: 60%;
+  width: 45%;
   text-align: left;
 }
 
 .filter-table .col2 {
-  width: 30%;
+  width: 45%;
+  white-space: nowrap;
   text-align: right;
 }
 

@@ -201,10 +201,10 @@ local function deferredSave()
 end
 
 local sortFunctions = {
-    ["Alphabetically (A-Z)"] = function(a, b)
+    ["Sort by Name (A-Z)"] = function(a, b)
         return a:getText() < b:getText()
     end,
-    ["Alphabetically (Z-A)"] = function(a, b)
+    ["Sort by Name (Z-A)"] = function(a, b)
         return a:getText() > b:getText()
     end,
     ["Completed on Top"] = function(a, b)
@@ -483,7 +483,7 @@ local function setupQuestItemClickHandler(item, isQuestList)
             else
                 self:setImageColor("#ffffff")
                 self:setVisible(false)
-                sortQuestList(UITextList.questLogList, questLogController.currentSortOrder or "Alphabetically (A-Z)")
+                sortQuestList(UITextList.questLogList, questLogController.currentSortOrder or "Sort by Name (A-Z)")
             end
             return true
         end
@@ -830,15 +830,12 @@ local function onQuestLog(questList)
     local categoryColor = COLORS.BASE_1
     for _, data in pairs(questList) do
         local id, questName, questCompleted = unpack(data)
-        if _ == 2 and true then
-            questCompleted = false
-        end
         local icon = questCompleted and "/game_cyclopedia/images/checkmark-icon" or ""
         local itemCat = createQuestItem(UITextList.questLogList, id, questName, categoryColor, icon)
         setupQuestItemClickHandler(itemCat, true)
         categoryColor = categoryColor == COLORS.BASE_1 and COLORS.BASE_2 or COLORS.BASE_1
     end
-    sortQuestList(UITextList.questLogList, "Alphabetically (A-Z)")
+    sortQuestList(UITextList.questLogList, "Sort by Name (A-Z)")
     updateQuestCounter()
 end
 
@@ -851,11 +848,24 @@ local function onQuestLine(questId, questMissions)
     UICheckBox.showInQuestTracker:setChecked(false)
     isUpdatingCheckbox = false
     
-    local categoryColor = COLORS.BASE_1
+    -- como no oficial: missoes em ordem alfabetica e concluidas com o check (sem o sufixo "(completed)")
+    local missions = {}
     for _, data in pairs(questMissions) do
         local missionName, missionDescription, missionId = unpack(data)
-        local itemCat = createQuestItem(UITextList.questLogLine, missionId, missionName, categoryColor)
-        itemCat.description = missionDescription
+        local completed = isCompletedMissionText(missionName)
+        if completed then
+            missionName = missionName:gsub("%s*%([Cc]ompleted%)%s*$", "")
+        end
+        table.insert(missions, { name = missionName, description = missionDescription, id = missionId, completed = completed })
+    end
+    table.sort(missions, function(a, b) return a.name:lower() < b.name:lower() end)
+
+    local categoryColor = COLORS.BASE_1
+    for _, mission in ipairs(missions) do
+        local itemCat = createQuestItem(UITextList.questLogLine, mission.id, mission.name, categoryColor,
+            mission.completed and "/game_cyclopedia/images/checkmark-icon" or nil)
+        itemCat.description = mission.description
+        itemCat.isComplete = mission.completed
         setupQuestItemClickHandler(itemCat, false)
         categoryColor = categoryColor == COLORS.BASE_1 and COLORS.BASE_2 or COLORS.BASE_1
     end
