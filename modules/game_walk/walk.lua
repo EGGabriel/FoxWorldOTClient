@@ -252,7 +252,7 @@ local function onWalkFinish(player)
         if not g_game.getFeature(GameAllowPreWalk) then
             walk(nextWalkDir)
         else
-            addWalkEvent(nextWalkDir, 50)
+            addWalkEvent(nextWalkDir) -- foxworld: próximo passo logo ao fim do atual (eram +50ms por passo)
         end
     end
 end
@@ -328,7 +328,8 @@ function bindTurnKey(key, dir)
     g_keyboard.bindKeyPress(key, function() turn(dir, true) end, gameRootPanel)
     g_keyboard.bindKeyUp(key, function()
         local player = g_game.getLocalPlayer()
-        if player then player:lockWalk(200) end
+        -- foxworld: era lockWalk(200) fixo ao soltar Ctrl+seta; agora segue o "Walk delay after turn" (padrão 0)
+        if player then player:lockWalk(g_settings.getNumber("walkTurnDelay")) end
     end, gameRootPanel)
 end
 

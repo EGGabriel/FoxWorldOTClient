@@ -4,7 +4,7 @@ local consoleMessagesSubChannelsSaved = nil
 
 return {
     vsync                             = {
-        value = true,
+        value = false, -- foxworld: vsync segura 1-3 frames de entrada; o cliente 8.60 roda sem
         action = function(value, options, controller, panels, extraWidgets)
             g_window.setVerticalSync(value)
         end
