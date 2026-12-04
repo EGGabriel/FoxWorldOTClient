@@ -327,13 +327,17 @@ local function getProductData(product)
     end
 end
 
-local function createProductImage(imageParent, data)
+-- Itens como no cliente oficial: tamanho normal (32x32) centralizado na moldura da lista;
+-- itemSize maior so onde o oficial amplia (painel de detalhe).
+local function createProductImage(imageParent, data, itemSize)
     if data.VALOR == "item" then
         local itemWidget = g_ui.createWidget('Item', imageParent)
         itemWidget:setId(data.ID)
         itemWidget:setItemId(data.ID)
         itemWidget:setVirtual(true)
-        itemWidget:fill('parent')
+        local size = itemSize or 32
+        itemWidget:setSize({ width = size, height = size })
+        itemWidget:centerIn('parent')
     elseif data.VALOR == "icon" then
         local widget = g_ui.createWidget('UIWidget', imageParent)
         setImagenHttp(widget, "/64/" .. data.ID, false)
@@ -993,7 +997,7 @@ function chooseOffert(self, focusedChild)
     local imagePanel = panel:getChildById('image')
     imagePanel:destroyChildren()
     if data then
-        createProductImage(imagePanel, data)
+        createProductImage(imagePanel, data, 64)
     end
     fixServerNoSend0xF2()
 
