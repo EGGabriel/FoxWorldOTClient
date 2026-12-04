@@ -27,6 +27,11 @@ local turnKeys = {
     { "Control+Right", East },
     { "Control+Down",  South },
     { "Control+Left",  West },
+    -- foxworld: Ctrl + 8/6/4/2 do teclado numérico (Num Lock desligado), como no cliente original
+    { "Control+Numpad8", North },
+    { "Control+Numpad6", East },
+    { "Control+Numpad2", South },
+    { "Control+Numpad4", West },
 }
 
 WalkController = Controller:new()
