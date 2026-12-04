@@ -300,10 +300,10 @@ local function setup()
         end
         g_settings.set('foxDelaysZeroed', true)
     end
-    -- foxworld: desliga uma vez o vsync de configs já salvas (padrão novo: desligado, menos atraso)
-    if not g_settings.getBoolean('foxVsyncOff', false) then
-        g_settings.set('vsync', false)
-        g_settings.set('foxVsyncOff', true)
+    -- foxworld: religa uma vez o vsync (uma versão anterior o desligou por padrão e o FPS ficou oscilando)
+    if not g_settings.getBoolean('foxVsyncOn', false) then
+        g_settings.set('vsync', true)
+        g_settings.set('foxVsyncOn', true)
     end
 
     -- load options

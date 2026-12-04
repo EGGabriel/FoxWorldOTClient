@@ -4,7 +4,7 @@ local consoleMessagesSubChannelsSaved = nil
 
 return {
     vsync                             = {
-        value = false, -- foxworld: vsync segura 1-3 frames de entrada; o cliente 8.60 roda sem
+        value = true, -- foxworld: sem vsync (e FPS em "max") o frame rate oscila muito e trava em PC fraco
         action = function(value, options, controller, panels, extraWidgets)
             g_window.setVerticalSync(value)
         end
