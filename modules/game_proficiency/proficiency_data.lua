@@ -820,7 +820,7 @@ function ProficiencyData:getWeaponProfessionType(displayItem, thingType, marketD
         itemName = displayItem:getName()
     end
 
-    if weaponType == 9 or (itemName and string.find(string.lower(itemName), "crossbow", 1, true)) then
+    if weaponType == 6 or (itemName and string.find(string.lower(itemName), "crossbow", 1, true)) then
         return "crossbow"
     end
 
@@ -856,6 +856,11 @@ function ProficiencyData:getWeaponProfessionType(displayItem, thingType, marketD
                 end
             end
         end
+    end
+
+    -- Sem Category/restricao: sword/axe/club (1/2/3 no appearances) usam a tabela de knight, como no oficial
+    if weaponType == 1 or weaponType == 2 or weaponType == 3 then
+        return "knight"
     end
 
     return "regular"

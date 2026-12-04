@@ -1906,8 +1906,9 @@ function WeaponProficiency:updatePerkColumn(perkColumn, levelData, levelIndex, c
             end
 
             -- Show locked icon if level not reached
+            -- Cliente oficial nao mostra cadeado sobre os icones de perk (so o icone cinza)
             if lockedWidget then
-                lockedWidget:setVisible(not isLevelUnlocked)
+                lockedWidget:setVisible(false)
             end
 
             -- Update border based on state
