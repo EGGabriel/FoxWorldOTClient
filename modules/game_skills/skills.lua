@@ -269,6 +269,17 @@ local function hideOldClientStats()
     if features.newAppearance then
         skillsWindow:recursiveGetChildById('regenerationTime'):getChildByIndex(1):setText('Food')
         skillsWindow:recursiveGetChildById('experience'):getChildByIndex(1):setText('XP')
+        -- foxworld: nomes curtos como no cliente oficial 15.x
+        local shortNames = {
+            magiclevel = 'Magic', skillId0 = 'Fist', skillId1 = 'Club', skillId2 = 'Sword',
+            skillId3 = 'Axe', skillId4 = 'Distance', skillId5 = 'Shielding', skillId6 = 'Fishing'
+        }
+        for id, name in pairs(shortNames) do
+            local widget = skillsWindow:recursiveGetChildById(id)
+            if widget then
+                widget:getChildByIndex(1):setText(name)
+            end
+        end
     end
     local version = g_game.getClientVersion()
     setSkillGroupVisibility('offence', features.charSkills)
